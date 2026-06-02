@@ -1,0 +1,32 @@
+
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Стили плавного появления контента при скролле (Intersection Observer) */
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Ховер-эффекты для всех кликабельных кнопок */
+.btn-animate {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-animate:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(29, 66, 159, 0.15);
+  filter: brightness(1.05);
+}
+
+.btn-animate:active {
+  transform: translateY(0px);
+}

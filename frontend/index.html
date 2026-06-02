@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cheni — Цветы, к которым хочется прикоснуться</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Стили для плавного раскрытия аккордеона из main.js/code.html */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-[#FFFFFF] text-[#1D429F] font-sans antialiased">
+
+    <!-- ВЕРХНЕЕ МЕНЮ (HEADER) -->
+    <header class="sticky top-0 bg-[#FFFFFF]/80 backdrop-blur-md z-40 p-4 flex justify-between items-center border-b border-[#9AC5DD]/30">
+        <div class="text-2xl font-bold tracking-wider select-none pl-2">
+            <a href="#main" class="inline-block transition-transform duration-200 hover:opacity-80 active:scale-95">
+    <img src="logo.svg" alt="cheni" class="h-8 w-auto inline-block object-contain">
+</a>
+        </div>
+        <nav class="hidden md:flex gap-3 font-semibold pr-2">
+            <a href="#about" class="bg-[#9AC5DD]/30 text-[#1D429F] px-5 py-2 rounded-full hover:bg-[#9AC5DD]/50 transition text-sm">Обо мне</a>
+            <a href="#catalog" class="bg-[#9AC5DD]/30 text-[#1D429F] px-5 py-2 rounded-full hover:bg-[#9AC5DD]/50 transition text-sm">Каталог</a>
+            <a href="#pricing"class="bg-[#9AC5DD]/30 text-[#1D429F] px-5 py-2 rounded-full hover:bg-[#9AC5DD]/50 transition text-sm">Прайс-лист</a>
+            <a href="#faq" class="bg-[#9AC5DD]/30 text-[#1D429F] px-5 py-2 rounded-full hover:bg-[#9AC5DD]/50 transition text-sm">Частые вопросы</a>
+            <a href="#contacts" class="bg-[#9AC5DD]/30 text-[#1D429F] px-5 py-2 rounded-full hover:bg-[#9AC5DD]/50 transition text-sm">Контакты</a>
+        </nav>
+    </header>
+
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+    <section id="main" class="relative min-h-[calc(100vh-70px)] flex items-center w-full bg-[#FFFFFF] py-12 md:py-0 z-20">
+        
+        <img src="/frontend/assets/images/Vector 124.svg" alt="" class="absolute left-0 top-[12%] w-[280px] md:w-[420px] opacity-80 pointer-events-none z-0">
+        <img src="/frontend/assets/images/Vector 125.svg" alt="" class="absolute left-[35%] md:left-[46%] top-0 h-[123.35%] object-cover opacity-70 pointer-events-none z-0 hidden md:block origin-top">
+
+        <div class="hidden md:flex absolute right-0 bottom-0 top-0 w-1/2 h-full justify-end items-end pointer-events-none z-20">
+            <img src="/frontend/assets/images/flowersbg.png" 
+                 alt="Авторский букет cheni" 
+                 class="h-full w-auto object-contain object-right-bottom max-w-none transform scale-115 origin-bottom-right">
+        </div>
+
+        <div class="w-full max-w-7xl mx-auto px-6 md:px-12 relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
+            
+            <div class="max-w-2xl space-y-6 md:my-12">
+                <h1 class="text-4xl md:text-6xl font-extrabold text-[#1D429F] leading-[1.12] font-display tracking-tight">
+                    Цветы, к<br class="hidden md:block">которым хочется<br class="hidden md:block">прикоснуться
+                </h1>
+                
+                <div class="bg-[#9AC5DD]/30 p-6 md:py-6 md:pr-12 md:pl-6 rounded-2xl md:rounded-r-[32px] md:-ml-12 md:pl-12 max-w-xl">
+                    <p class="text-[#1D429F] text-sm md:text-[15px] font-medium leading-relaxed">
+                        Небанальный подарок, который не потеряется среди обычных букетов. Лёгкие, яркие, с настроением — и без срока годности. Соберу композицию под ваш случай: от минималистичного варианта до выразительного акцента.
+                    </p>
+                </div>
+                
+                <div class="flex flex-wrap gap-4 pt-2">
+                    <button class="bg-[#1D429F] text-white px-8 py-3.5 rounded-full font-bold shadow-sm hover:bg-[#002b7f] transition text-sm md:text-base">
+                        <a href="#contacts">
+                        Заказать букет
+                        </a>
+                    </button>
+                    <a href="#catalog" class="border-2 border-[#1D429F] text-[#1D429F] px-8 py-3.5 rounded-full font-bold hover:bg-[#1D429F]/10 transition text-center text-sm md:text-base">
+                        Создать свой букет
+                    </a>
+                </div>
+            </div>
+
+            <div class="w-full md:hidden h-[40vh] flex justify-center items-end pointer-events-none z-20">
+                <img src="/frontend/assets/images/flowersbg.png" 
+                     alt="Авторский букет cheni" 
+                     class="h-full w-auto object-contain object-bottom">
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- СЕКЦИЯ: ОБО МНЕ (В точности по макету) -->
+    <section id="about" class="w-full bg-white border-b border-[#9AC5DD]/20">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row min-h-[75vh]">
+            
+            <!-- Левая сторона: Голубая колонка с текстом -->
+            <div class="w-full md:w-[45%] bg-[#C1E1F2]/40 px-8 py-16 flex flex-col justify-center items-center text-center space-y-5 text-[#1D429F]">
+                <h2 class="text-2xl md:text-3xl font-bold tracking-widest uppercase font-display">
+                    ОБО МНЕ
+                </h2>
+                
+                <div class="space-y-4 text-sm md:text-[15px] leading-relaxed font-medium max-w-md">
+                    <p>
+                        Привет! Меня зовут Настя, мне 21 год, и я — тот человек, который создаёт необычные букеты
+                    </p>
+                    <p>
+                        Моя история началась с простого интереса к творчеству и желанию делать что-то своими руками на заказ. Однажды я сделала букет для близкого человека, и именно с этого началась история моего бренда.
+                    </p>
+                    <p>
+                        Со временем это увлечение переросло в нечто большее. Я начала экспериментировать с формами, цветами, собирать первые букеты — сначала для себя и близких, а потом и на заказ. Так и появился мой маленький творческий проект.
+                    </p>
+                    <p>
+                        Для меня важно не просто сделать красивый букет, а передать через него настроение, эмоцию и частичку тепла. Каждый цветок я создаю вручную, с вниманием к деталям и любовью к тому, что делаю.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Правая сторона: Фирменный цветок с местом для фото -->
+            <div class="w-full md:w-[55%] bg-white flex items-center justify-center py-12 md:py-0 relative select-none">
+                <div class="relative w-72 h-72 md:w-[460px] md:h-[460px]">
+                    
+                    <!-- Лепесток 1 (Верхний левый) -->
+                    <div class="absolute w-[52%] h-[52%] rounded-full bg-[#1D429F] top-4 left-10"></div>
+                    
+                    <!-- Лепесток 2 (Правый) -->
+                    <div class="absolute w-[52%] h-[52%] rounded-full bg-[#1D429F] top-24 right-2"></div>
+                    
+                    <!-- Лепесток 3 (Нижний правый) -->
+                    <div class="absolute w-[52%] h-[52%] rounded-full bg-[#1D429F] bottom-2 right-16"></div>
+                    
+                    <!-- Лепесток 4 (Нижний левый) -->
+                    <div class="absolute w-[52%] h-[52%] rounded-full bg-[#1D429F] bottom-14 left-12"></div>
+                    
+                    <!-- Центр цветка: Место для фотографии заказчика -->
+                    <div class="absolute w-[62%] h-[62%] rounded-full border-[12px] border-white bg-[#f3f3f3] left-2 top-20 z-10 overflow-hidden shadow-md flex items-center justify-center group">
+                        <!-- Когда появится фото, просто замените src на путь к фотографии, например src="img/nastya.jpg" -->
+                        <img src="/frontend/assets/images/user.jpg" alt="Настя" class="w-full h-full object-cover onerror-fallback" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                        
+                        <!-- Заглушка, пока фотографии нет (показывает серую иконку) -->
+                        <div class="hidden absolute inset-0 bg-slate-100 flex-col items-center justify-center text-[#1D429F]/40 p-4 text-center">
+                            <span class="material-symbols-outlined text-4xl mb-1">add_a_photo</span>
+                            <span class="text-xs font-semibold">Вставьте фото здесь</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- СЕКЦИЯ: КАТАЛОГ -->
+    <section id="catalog" class="reveal py-12 px-4 max-w-7xl mx-auto space-y-10 bg-[#FFFFFF]">
+        <div class="text-center space-y-2">
+            <h2 class="text-3xl md:text-4xl font-black uppercase tracking-tight text-[#1D429F]">Авторские Коллекции</h2>
+            <p class="text-[#444652] max-w-md mx-auto">Выберите идеальное сочетание формы, цвета и аромата</p>
+        </div>
+
+        <!-- Контейнер: по умолчанию горизонтальный скролл на мобильных, адаптивная строка на десктопе -->
+        <div class="overflow-x-auto pb-4 md:overflow-visible no-scrollbar">
+            <div id="catalog-grid" class="flex md:grid md:grid-cols-4 gap-6 px-2 w-full transition-all duration-300">
+                
+                <!-- Карточка 1: pink.jpg -->
+        <div class="flex flex-col space-y-3">
+            <div onclick="openProductModal('Зефирный Восторг', '3 400 ₽', 'Пышный моно-букет из 11–13 нежно-розовых тюльпанов. Каждая деталь выполнена вручную из ультра-мягкой пушистой проволоки. Утонченный подарок, который никогда не увянет и сохранит воспоминания на годы.', '/frontend/assets/images/blue.jpg')" 
+                 class="aspect-square w-full bg-[#F1ECE6] rounded-[32px] flex items-center justify-center cursor-pointer overflow-hidden border border-slate-100 hover:scale-[1.02] transition duration-300">
+                <img src="/frontend/assets/images/pink.jpg" alt="Зефирный Восторг" class="w-full h-full object-cover">
+            </div>
+            <div class="flex justify-between items-center px-1">
+                <span class="font-bold text-slate-800 text-lg">Зефирный Восторг</span>
+                <span class="font-black text-[#1D429F]">3 400 ₽</span>
+            </div>
+            <button onclick="openProductModal('Зефирный Восторг', '3 400 ₽', 'Пышный моно-букет из 11–13 нежно-розовых тюльпанов. Каждая деталь выполнена вручную из ультра-мягкой пушистой проволоки. Утонченный подарок, который никогда не увянет и сохранит воспоминания на годы.', '/frontend/assets/images/blue.jpg')" 
+                    class="w-full bg-[#1D429F] text-white py-3 rounded-xl font-bold hover:bg-[#002b7f] transition text-sm">
+                Заказать
+            </button>
+        </div>
+
+        <!-- Карточка 2: blue.jpg -->
+        <div class="flex flex-col space-y-3">
+            <div onclick="openProductModal('Лазурная Фантазия', '2 100 ₽', 'Яркий и жизнерадостный микс-букет среднего размера (7–9 цветов). Включает текстурные фиолетовые лилии, небесно-голубые колокольчики и солнечные акценты. Оформлен в стильную многослойную бумагу с атласной лентой.', '/frontend/assets/images/blue.jpg')" 
+                 class="aspect-square w-full bg-[#F1ECE6] rounded-[32px] flex items-center justify-center cursor-pointer overflow-hidden border border-slate-100 hover:scale-[1.02] transition duration-300">
+                <img src="/frontend/assets/images/blue.jpg" alt="Лазурная Фантазия" class="w-full h-full object-cover">
+            </div>
+            <div class="flex justify-between items-center px-1">
+                <span class="font-bold text-slate-800 text-lg">Лазурная Фантазия</span>
+                <span class="font-black text-[#1D429F]">2 100 ₽</span>
+            </div>
+            <button onclick="openProductModal('Лазурная Фантазия', '2 100 ₽', 'Яркий и жизнерадостный микс-букет среднего размера (7–9 цветов). Включает текстурные фиолетовые лилии, небесно-голубые колокольчики и солнечные акценты. Оформлен в стильную многослойную бумагу с атласной лентой.', '/frontend/assets/images/blue.jpg')" 
+                    class="w-full bg-[#1D429F] text-white py-3 rounded-xl font-bold hover:bg-[#002b7f] transition text-sm">
+                Заказать
+            </button>
+        </div>
+
+        <!-- Карточка 3: pink_with_purple.jpg -->
+        <div class="flex flex-col space-y-3">
+            <div onclick="openProductModal('Черничный Мусс', '2 300 ₽', 'Гармоничная средняя композиция (около 8 стеблей) в пастельных тонах. Комкующиеся веточки, глубокие фиолетовые бутоны и центральная пушистая кувшинка. Идеально подойдет для украшения рабочего стола или комода.', '/frontend/assets/images/white_red.jpg')" 
+                 class="aspect-square w-full bg-[#F1ECE6] rounded-[32px] flex items-center justify-center cursor-pointer overflow-hidden border border-slate-100 hover:scale-[1.02] transition duration-300">
+                <img src="/frontend/assets/images/pink_with_purple.jpg" alt="Черничный Мусс" class="w-full h-full object-cover">
+            </div>
+            <div class="flex justify-between items-center px-1">
+                <span class="font-bold text-slate-800 text-lg">Черничный Мусс</span>
+                <span class="font-black text-[#1D429F]">2 300 ₽</span>
+            </div>
+            <button onclick="openProductModal('Черничный Мусс', '2 300 ₽', 'Гармоничная средняя композиция (около 8 стеблей) в пастельных тонах. Комкующиеся веточки, глубокие фиолетовые бутоны и центральная пушистая кувшинка. Идеально подойдет для украшения рабочего стола или комода.', '/frontend/assets/images/white_red.jpg')" 
+                    class="w-full bg-[#1D429F] text-white py-3 rounded-xl font-bold hover:bg-[#002b7f] transition text-sm">
+                Заказать
+            </button>
+        </div>
+
+        <!-- Карточка 4: white_red.jpg -->
+        
+        <div class="flex flex-col space-y-3">
+            <div onclick="openProductModal('Винтажный Газетный', '2 400 ₽', 'Эксклюзивный дизайнерский букет из пушистой синели. Контрастное сочетание глубокого бордо, вельветового бежа и пышной белой ромашки. Главная фишка — концептуальная крафтовая упаковка с газетным принтом «Ретро».', '/frontend/assets/images/white_red.jpg')" 
+                 class="aspect-square w-full bg-[#F1ECE6] rounded-[32px] flex items-center justify-center cursor-pointer overflow-hidden border border-slate-100 hover:scale-[1.02] transition duration-300">
+                <img src="/frontend/assets/images/white_red.jpg" alt="Винтажный Газетный" class="w-full h-full object-cover">
+            </div>
+            <div class="flex justify-between items-center px-1">
+                <span class="font-bold text-slate-800 text-lg">Винтажный Ретро</span>
+                <span class="font-black text-[#1D429F]">2 400 ₽</span>
+            </div>
+            <button onclick="openProductModal('Винтажный Газетный', '2 400 ₽', 'Эксклюзивный дизайнерский букет из пушистой синели. Контрастное сочетание глубокого бордо, вельветового бежа и пышной белой ромашки. Главная фишка — концептуальная крафтовая упаковка с газетным принтом «Ретро».', '/frontend/assets/images/white_red.jpg')" 
+                    class="w-full bg-[#1D429F] text-white py-3 rounded-xl font-bold hover:bg-[#002b7f] transition text-sm">
+                Заказать
+            </button>
+        </div>
+        
+
+        <!-- Карточка 5: yellow.jpg -->
+         <div class="hidden additional-card w-64 md:w-auto flex flex-col space-y-3 shrink-0">
+        <div class="flex flex-col space-y-3">
+            <div onclick="openProductModal('Капли Солнца', '1 900 ₽', 'Жизнерадостный средний букет, в центре которого красуется большой детализированный подсолнух ручной работы. Композиция дополнена нежными мини-ромашками и упакована в дизайнерский фактурный крафт с каллиграфическим паттерном.', '/frontend/assets/images/yellow.jpg')" 
+                 class="aspect-square w-full bg-[#F1ECE6] rounded-[32px] flex items-center justify-center cursor-pointer overflow-hidden border border-slate-100 hover:scale-[1.02] transition duration-300">
+                <img src="/frontend/assets/images/yellow.jpg" alt="Капли Солнца" class="w-full h-full object-cover">
+            </div>
+            <div class="flex justify-between items-center px-1">
+                <span class="font-bold text-slate-800 text-lg">Капли Солнца</span>
+                <span class="font-black text-[#1D429F]">1 900 ₽</span>
+            </div>
+            <button onclick="openProductModal('Капли Солнца', '1 900 ₽', 'Жизнерадостный средний букет, в центре которого красуется большой детализированный подсолнух ручной работы. Композиция дополнена нежными мини-ромашками и упакована в дизайнерский фактурный крафт с каллиграфическим паттерном.', '/frontend/assets/images/yellow.jpg')" 
+                    class="w-full bg-[#1D429F] text-white py-3 rounded-xl font-bold hover:bg-[#002b7f] transition text-sm">
+                Заказать
+            </button>
+        </div>
+        </div>
+               <div class="hidden additional-card w-64 md:w-auto flex flex-col space-y-3 shrink-0">
+                <div class="w-64 md:w-auto flex flex-col space-y-3 shrink-0">
+                    <div onclick="openProductModal('Собери свой букет', '?₽', 'Свяжись со специалистом, и мы обсудим какой букет собрать!', '/frontend/assets/images/yourflower.png')" 
+                         class="aspect-square w-full bg-[#F1ECE6] rounded-[32px] flex items-center justify-center cursor-pointer overflow-hidden border border-slate-100 hover:scale-[1.02] transition duration-300">
+                        <img src="/frontend/assets/images/yourflower.png" alt="Собери свой букет" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex justify-between items-center px-1">
+                <span class="font-bold text-slate-800 text-lg">Собери свой букет</span>
+                <span class="font-black text-[#1D429F]">?₽</span>
+            </div>
+                    <button onclick="openProductModal('Собери свой букет', '? ₽', 'Свяжись со специалистом, и мы обсудим какой букет собрать!', '/frontend/assets/images/yourflower.png')" 
+                            class="w-full bg-[#1D429F] text-white py-3 rounded-xl font-bold hover:bg-[#002b7f] transition text-sm">
+                        Заказать
+                    </button>
+                </div> 
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Кнопка переключения режимов (Карусель / Сетка) -->
+        <div class="text-center pt-2">
+            <button id="toggle-catalog-btn" onclick="toggleCatalogView()" class="border-2 border-[#1D429F] text-[#1D429F] px-8 py-3 rounded-full font-bold hover:bg-[#1D429F]/10 transition text-sm">
+                Показать весь каталог
+            </button>
+        </div>
+
+        <!-- Информационное предупреждение -->
+        <div class="bg-[#1D429F] text-white p-5 rounded-[24px] flex items-start gap-4 max-w-5xl mx-auto shadow-sm">
+            <div class="flex-shrink-0 w-8 h-8 rounded-full border-2 border-white flex items-center justify-center font-serif text-lg font-bold select-none mt-0.5">i</div>
+            <p class="text-xs md:text-sm leading-relaxed font-medium">
+                Можно оформить заказ с учётом ваших пожеланий: подобрать оттенки,собрать композицию и выбрать оформление. Также доступна доставка: согласуем удобный способ и время, чтобы всё приехало аккуратно и в нужный момент.
+            </p>
+        </div>
+    </section>
+    <!-- СЕКЦИЯ: ПРАЙС-ЛИСТ -->
+    <section id="pricing" class="reveal py-12 px-4 max-w-5xl mx-auto space-y-10 bg-white">
+        
+        <!-- Заголовок секции -->
+        <div class="text-center space-y-2">
+            <h2 class="text-3xl md:text-4xl font-black uppercase tracking-tight text-[#1D429F]">Наш Прайс-лист</h2>
+            <p class="text-[#444652] max-w-md mx-auto text-sm md:text-base">Ориентировочная стоимость композиций из пушистой проволоки</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+            
+            <!-- Левая колонка: Цены по категориям -->
+            <div class="bg-[#F1ECE6]/40 border border-[#9AC5DD]/30 rounded-[32px] p-6 md:p-8 space-y-4 shadow-sm">
+                <h3 class="text-xl font-black uppercase tracking-wider text-[#1D429F] border-b border-[#9AC5DD]/20 pb-3 mb-2 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-xl">payments</span> Цены на букеты
+                </h3>
+                
+                <!-- Позиция 1 -->
+                <div class="flex justify-between items-center py-2 border-b border-dashed border-[#9AC5DD]/30">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-[#1D429F]">local_florist</span>
+                        <div>
+                            <h4 class="font-bold text-slate-800">Маленький букет</h4>
+                            <p class="text-xs text-slate-500">3–5 цветков</p>
+                        </div>
+                    </div>
+                    <span class="font-extrabold text-[#1D429F] text-base md:text-lg shrink-0">700 - 1 500 ₽</span>
+                </div>
+
+                <!-- Позиция 2 -->
+                <div class="flex justify-between items-center py-2 border-b border-dashed border-[#9AC5DD]/30">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-[#1D429F]">filter_vintage</span>
+                        <div>
+                            <h4 class="font-bold text-slate-800">Средний букет</h4>
+                            <p class="text-xs text-slate-500">7–9 цветов</p>
+                        </div>
+                    </div>
+                    <span class="font-extrabold text-[#1D429F] text-base md:text-lg shrink-0">1 700 - 2 500 ₽</span>
+                </div>
+
+                <!-- Позиция 3 -->
+                <div class="flex justify-between items-center py-2 border-b border-dashed border-[#9AC5DD]/30">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-[#1D429F]">yard</span>
+                        <div>
+                            <h4 class="font-bold text-slate-800">Большой букет</h4>
+                            <p class="text-xs text-slate-500">11–15 цветов</p>
+                        </div>
+                    </div>
+                    <span class="font-extrabold text-[#1D429F] text-base md:text-lg shrink-0">3 000 - 5 000 ₽</span>
+                </div>
+
+                <!-- Позиция 4 -->
+                <div class="flex justify-between items-center py-2 border-b border-dashed border-[#9AC5DD]/30">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-[#1D429F]">spa</span>
+                        <div>
+                            <h4 class="font-bold text-slate-800">Один цветок</h4>
+                            <p class="text-xs text-slate-500">Потуштучно в крафте</p>
+                        </div>
+                    </div>
+                    <span class="font-extrabold text-[#1D429F] text-base md:text-lg shrink-0">150 - 300 ₽</span>
+                </div>
+
+                <!-- Позиция 5 -->
+                <div class="flex justify-between items-center py-2">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-[#1D429F]">auto_awesome</span>
+                        <div>
+                            <h4 class="font-bold text-slate-800">Индивидуальный заказ</h4>
+                            <p class="text-xs text-slate-500">Особые цвета, оформление, размер</p>
+                        </div>
+                    </div>
+                    <span class="font-bold text-xs bg-[#1D429F] text-white px-3 py-1 rounded-full uppercase tracking-wider shrink-0">Обсуждается</span>
+                </div>
+            </div>
+
+            <!-- Правая колонка: Важные условия и примечания -->
+            <div class="space-y-4 h-full flex flex-col justify-between">
+                
+                <!-- Список особенностей -->
+                <div class="bg-[#9AC5DD]/20 rounded-[24px] p-6 space-y-4">
+                    <div class="flex items-start gap-3">
+                        <span class="material-symbols-outlined text-[#1D429F] mt-0.5">inventory_2</span>
+                        <p class="text-sm text-slate-700 leading-relaxed"><b>Красивая упаковка</b> уже включена в финальную стоимость изделия.</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="material-symbols-outlined text-[#1D429F] mt-0.5">palette</span>
+                        <p class="text-sm text-slate-700 leading-relaxed">Возможен абсолютно любой <b>выбор цветов</b> палитры по вашему вкусу.</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="material-symbols-outlined text-[#1D429F] mt-0.5">info</span>
+                        <p class="text-sm text-slate-700 leading-relaxed">Итоговая цена может незначительно отличаться в зависимости от выбранного типа цветка и объема используемой декоративной упаковки.</p>
+                    </div>
+                </div>
+
+                <!-- Фирменная карточка уникальности -->
+                <div class="border-2 border-dashed border-[#1D429F]/30 bg-white rounded-[24px] p-6 text-center space-y-2 relative overflow-hidden">
+                    <div class="absolute -right-4 -bottom-4 opacity-5 pointer-events-none">
+                        <span class="material-symbols-outlined text-9xl text-[#1D429F]">favorite</span>
+                    </div>
+                    <span class="material-symbols-outlined text-2xl text-[#1D429F]">favorite</span>
+                    <p class="text-sm md:text-base italic text-slate-700 font-medium leading-relaxed max-w-sm mx-auto">
+                        Каждый букет создаётся вручную, поэтому может немного отличаться — и в этом его абсолютная уникальность.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- СЕКЦИЯ: FAQ (ВОПРОСЫ И ОТВЕТЫ) -->
+    <section id="faq" class="reveal py-16 px-4 max-w-4xl mx-auto space-y-10 bg-white">
+        
+        <!-- Заголовок секции -->
+        <div class="text-center space-y-2">
+            <h2 class="text-3xl md:text-4xl font-black uppercase tracking-tight text-[#1D429F]">Вопросы и ответы</h2>
+            <p class="text-[#444652] max-w-md mx-auto text-sm md:text-base">Всё об уникальных неувядающих букетах ручной работы</p>
+        </div>
+
+        <!-- Контейнер аккордеона -->
+        <div class="space-y-4">
+
+            <!-- Вопрос 1 -->
+            <div class="accordion-item border border-[#9AC5DD]/30 bg-[#F1ECE6]/30 rounded-[24px] overflow-hidden transition-all duration-300 hover:border-[#1D429F]/30">
+                <button onclick="toggleAccordion(this)" class="w-full flex justify-between items-center p-6 text-left font-bold text-[#1D429F] text-base md:text-lg focus:outline-none select-none group">
+                    <span>Можно ли сделать что-то по своему дизайну?</span>
+                    <span class="material-symbols-outlined text-[#1D429F] transition-transform duration-300 group-hover:scale-110 select-none">expand_more</span>
+                </button>
+                <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 ease-out">
+                    <div class="px-6 pb-6 text-sm md:text-base text-[#444652] leading-relaxed border-t border-[#9AC5DD]/20 pt-4">
+                        <b>Ответ:</b> Да, конечно! Гибкая пушистая проволока позволяет воплотить абсолютно любую идею. Мы можем изменить цветовую гамму, размер букета, добавить забавные детали или собрать экзотические цветы, которых не существует в природе. Просто пришлите нам фото-пример или опишите задумку при оформлении заказа.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Вопрос 2 -->
+            <div class="accordion-item border border-[#9AC5DD]/30 bg-[#F1ECE6]/30 rounded-[24px] overflow-hidden transition-all duration-300 hover:border-[#1D429F]/30">
+                <button onclick="toggleAccordion(this)" class="w-full flex justify-between items-center p-6 text-left font-bold text-[#1D429F] text-base md:text-lg focus:outline-none select-none group">
+                    <span>Сколько времени занимает изготовление?</span>
+                    <span class="material-symbols-outlined text-[#1D429F] transition-transform duration-300 group-hover:scale-110 select-none">expand_more</span>
+                </button>
+                <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 ease-out">
+                    <div class="px-6 pb-6 text-sm md:text-base text-[#444652] leading-relaxed border-t border-[#9AC5DD]/20 pt-4">
+                        <b>Ответ:</b> Каждый лепесток и листик скручивается мастером вручную. В среднем на создание одного букета уходит от 1 до 3 дней в зависимости от объема и сложности композиции. В предпраздничные дни время изготовления может немного увеличиться, поэтому рекомендуем делать заказ заранее!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Вопрос 3 -->
+            <div class="accordion-item border border-[#9AC5DD]/30 bg-[#F1ECE6]/30 rounded-[24px] overflow-hidden transition-all duration-300 hover:border-[#1D429F]/30">
+                <button onclick="toggleAccordion(this)" class="w-full flex justify-between items-center p-6 text-left font-bold text-[#1D429F] text-base md:text-lg focus:outline-none select-none group">
+                    <span>От чего зависит цена?</span>
+                    <span class="material-symbols-outlined text-[#1D429F] transition-transform duration-300 group-hover:scale-110 select-none">expand_more</span>
+                </button>
+                <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 ease-out">
+                    <div class="px-6 pb-6 text-sm md:text-base text-[#444652] leading-relaxed border-t border-[#9AC5DD]/20 pt-4">
+                        <b>Ответ:</b> Многие думают, что такой букет — это просто милый аксессуар, но за каждой работой стоит время, аккуратность и творческий процесс. <br>Из чего складывается стоимость:
+
+<br>✨ Материалы
+Качественная пушистая проволока разных цветов, декоративная упаковка, ленты, дополнительные элементы — всё это подбирается индивидуально под каждый букет.
+
+<br>🕒 Время работы
+Даже небольшой букет собирается вручную: нужно сформировать лепестки, стебли, композицию. На одну работу может уходить от 30 минут до нескольких часов., а то и дней т.к проволока нужного вам цвета может не находится у меня в наличии ,следовательно мне нужно ее заказать , а доставка бывает от 2 до 5 дней !
+
+<br>🎨 Дизайн и сложность
+Чем сложнее форма цветов и больше деталей, тем выше стоимость. Авторские композиции всегда стоят дороже простых вариантов.
+
+<br>💝 Индивидуальность
+Персональные заказы с выбором цветов, размера и оформления требуют отдельной подготовки и согласования.
+
+<br>Итог: вы платите не только за материалы, а за ручную работу, идею и уникальность — ведь каждый букет существует в единственном экземпляре 🤍
+
+<br>Если хотите расчёт стоимости своего букета — напишите желаемые цвета, размер и бюджет, и я подберу лучший вариант ✨
+                    </div>
+                </div>
+            </div>
+
+            <!-- Вопрос 4 -->
+            <div class="accordion-item border border-[#9AC5DD]/30 bg-[#F1ECE6]/30 rounded-[24px] overflow-hidden transition-all duration-300 hover:border-[#1D429F]/30">
+                <button onclick="toggleAccordion(this)" class="w-full flex justify-between items-center p-6 text-left font-bold text-[#1D429F] text-base md:text-lg focus:outline-none select-none group">
+                    <span>Можно ли отправить сразу получателю?</span>
+                    <span class="material-symbols-outlined text-[#1D429F] transition-transform duration-300 group-hover:scale-110 select-none">expand_more</span>
+                </button>
+                <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 ease-out">
+                    <div class="px-6 pb-6 text-sm md:text-base text-[#444652] leading-relaxed border-t border-[#9AC5DD]/20 pt-4">
+                        <b>Ответ:</b> Да, это идеальный вариант для подарка-сюрприза! В отличие от живых цветов, наши букеты вообще не нуждаются в воде и прекрасно переносят любую транспортировку, не боясь жары или мороза. Мы можем бережно упаковать заказ и отправить его курьером сразу на адрес получателя, приложив красивую открытку от вашего имени.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Вопрос 5 -->
+            <div class="accordion-item border border-[#9AC5DD]/30 bg-[#F1ECE6]/30 rounded-[24px] overflow-hidden transition-all duration-300 hover:border-[#1D429F]/30">
+                <button onclick="toggleAccordion(this)" class="w-full flex justify-between items-center p-6 text-left font-bold text-[#1D429F] text-base md:text-lg focus:outline-none select-none group">
+                    <span>Насколько они долговечны?</span>
+                    <span class="material-symbols-outlined text-[#1D429F] transition-transform duration-300 group-hover:scale-110 select-none">expand_more</span>
+                </button>
+                <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 ease-out">
+                    <div class="px-6 pb-6 text-sm md:text-base text-[#444652] leading-relaxed border-t border-[#9AC5DD]/20 pt-4">
+                        <b>Ответ:</b> Они практически вечны! Такие цветы никогда не завянут, не засохнут, не пожелтеют и не осыплются со временем. Мягкий ворс прочно закреплен на проволочной основе, поэтому букет будет украшать интерьер годами, сохраняя свой яркий первоначальный вид.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Вопрос 6 -->
+            <div class="accordion-item border border-[#9AC5DD]/30 bg-[#F1ECE6]/30 rounded-[24px] overflow-hidden transition-all duration-300 hover:border-[#1D429F]/30">
+                <button onclick="toggleAccordion(this)" class="w-full flex justify-between items-center p-6 text-left font-bold text-[#1D429F] text-base md:text-lg focus:outline-none select-none group">
+                    <span>Как за ними ухаживать?</span>
+                    <span class="material-symbols-outlined text-[#1D429F] transition-transform duration-300 group-hover:scale-110 select-none">expand_more</span>
+                </button>
+                <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 ease-out">
+                    <div class="px-6 pb-6 text-sm md:text-base text-[#444652] leading-relaxed border-t border-[#9AC5DD]/20 pt-4">
+                        <b>Ответ:</b> Сложного ухода не требуется — забудьте про воду и вазы! Чтобы букет оставался пушистым, достаточно раз в пару недель аккуратно сдувать с него пыль обычным феном на режиме **холодного воздуха** или использовать мягкую пушистую щетку. Главное — не мочить их водой и держать подальше от открытого огня.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Вопрос 7 -->
+            <div class="accordion-item border border-[#9AC5DD]/30 bg-[#F1ECE6]/30 rounded-[24px] overflow-hidden transition-all duration-300 hover:border-[#1D429F]/30">
+                <button onclick="toggleAccordion(this)" class="w-full flex justify-between items-center p-6 text-left font-bold text-[#1D429F] text-base md:text-lg focus:outline-none select-none group">
+                    <span>Они не мнутся?</span>
+                    <span class="material-symbols-outlined text-[#1D429F] transition-transform duration-300 group-hover:scale-110 select-none">expand_more</span>
+                </button>
+                <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 ease-out">
+                    <div class="px-6 pb-6 text-sm md:text-base text-[#444652] leading-relaxed border-t border-[#9AC5DD]/20 pt-4">
+                        <b>Ответ:</b> В основе каждого элемента лежит качественная металлическая проволока. Если при случайном нажатии или доставке лепесток немного изменил форму или примялся — ничего страшного! Вы можете легко и безопасно разогнуть, расправить или подкрутить его пальцами обратно за пару секунд. Букет снова станет идеальным и объемным без каких-либо повреждений.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer id="contacts" class="bg-[#1D429F] text-white mt-16 p-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/20">
+            <div class="space-y-4">
+                <h3 class="text-2xl font-bold tracking-wider">CHENI | Букеты из пушистой проволоки</h3>
+                <p class="text-white/80 text-sm">Цветы ручной работы с доставкой. Создаем эстетику, которая запоминается навсегда.</p>
+            </div>
+            <div class="space-y-2 text-sm">
+                <h4 class="font-bold text-base uppercase text-[#9AC5DD]">Навигация</h4>
+                <p><a href="#about" class="hover:underline text-white/80">Обо мне</a></p>
+                <p><a href="#catalog" class="hover:underline text-white/80">Каталог</a></p>
+                <p><a href="#faq" class="hover:underline text-white/80">Частые вопросы</a></p>
+            </div>
+            <div class="space-y-2 text-sm">
+                <h4 class="font-bold text-base uppercase text-[#9AC5DD]">Связаться с флористом</h4>
+                <p class="flex items-center gap-2"><span class="material-symbols-outlined text-sm">phone</span> +7 (000) 000-00-00</p>
+                <p class="flex items-center gap-2"><span class="material-symbols-outlined text-sm">location_on</span> Северск, Томская обл.</p>
+                <button onclick="openModal('contact-modal')" class="mt-2 bg-[#396479] text-white px-4 py-2 rounded-lg text-xs font-semibold hover:bg-opacity-90 transition">
+                    Оставить быструю заявку
+                </button>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto pt-6 text-center text-xs text-white/50">
+            © 2026 CHENI. Все права защищены.
+        </div>
+    </footer>
+
+    ---
+
+    <!-- ТОВАРНЫЙ ПОПАП (Превью карточки букета) -->
+    <div id="product-modal" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-[#1D429F] rounded-[32px] max-w-4xl w-full p-6 md:p-8 flex flex-col md:flex-row gap-6 relative shadow-2xl text-white">
+            
+            <button onclick="closeModal('product-modal')" class="absolute top-4 right-4 text-white/70 hover:text-white transition">
+                <span class="material-symbols-outlined text-2xl">close</span>
+            </button>
+
+            <!-- Левая колонка: Изображение -->
+            <div class="w-full md:w-1/2 aspect-square bg-white/10 rounded-[24px] border border-white/20 flex items-center justify-center overflow-hidden">
+                <img id="modal-product-img" src="" alt="" class="w-full h-full object-cover hidden">
+            </div>
+
+            <!-- Правая колонка: Название и описание -->
+            <div class="w-full md:w-1/2 flex flex-col justify-between space-y-6">
+                <div class="space-y-4">
+                    <div class="flex justify-between items-baseline border-b border-white/10 pb-2">
+                        <h3 id="modal-title" class="text-2xl font-black tracking-tight">Название букета</h3>
+                        <span id="modal-price" class="text-lg font-bold bg-white/20 px-3 py-0.5 rounded-full text-sm">0 ₽</span>
+                    </div>
+                    <p id="modal-desc" class="text-white/80 text-sm leading-relaxed min-h-[140px]">
+                        Загрузка описания...
+                    </p>
+                </div>
+
+                <!-- Кнопка "Заказать", перенаправляющая данные во второе окно -->
+                <div class="flex justify-end w-full">
+                    <button onclick="goToOrderStep()" 
+                            class="w-full md:w-auto md:px-14 py-3 bg-white text-[#1D429F] font-black rounded-full hover:bg-slate-100 transition shadow-md text-center text-sm md:text-base">
+                        Заказать
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ПОПАП ОФОРМЛЕНИЯ ЗАКАЗА (Связан с вашим Telegram-ботом) -->
+    <div id="contact-modal" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-[32px] max-w-4xl w-full p-6 md:p-8 relative shadow-2xl text-[#1D429F]">
+            
+            <button onclick="closeModal('contact-modal')" class="absolute top-4 right-4 text-[#1D429F]/70 hover:text-[#1D429F] transition">
+                <span class="material-symbols-outlined text-2xl">close</span>
+            </button>
+
+            <form id="popup-order-form" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+                
+                <input type="hidden" id="hidden-product-title" name="product_title">
+
+                <div class="flex flex-col justify-between gap-4">
+                    <div class="aspect-square w-full bg-[#F1ECE6] rounded-[32px] flex items-center justify-center overflow-hidden border border-slate-100">
+                    <!-- Добавляем этот тег с id -->
+                        <img id="modal-order-img" src="" alt="" class="w-full h-full object-cover hidden">
+                    </div>
+                    
+                    <div class="bg-[#9AC5DD]/30 p-4 rounded-[24px] space-y-3">
+                        <h4 class="font-bold text-sm tracking-wide">Ваши контакты для связи</h4>
+                        <div class="space-y-2">
+                            <input type="text" name="name" required placeholder="Ваше имя" 
+                                   class="w-full px-4 py-2.5 rounded-xl border border-transparent bg-white text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#1D429F] text-sm">
+                            <input type="tel" name="phone" required placeholder="Номер телефона / Telegram ник" 
+                                   class="w-full px-4 py-2.5 rounded-xl border border-transparent bg-white text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#1D429F] text-sm">
+                        </div>
+
+                        <div class="pt-2.5 mt-1 border-t border-[#1D429F]/10 flex flex-col items-center text-center">
+                            <span class="text-[11px] text-slate-500 font-medium uppercase tracking-wider mb-1.5">или напишите мне напрямую:</span>
+                            <a href="https://vk.com/club235857164" target="_blank" rel="noopener noreferrer" 
+                               class="inline-flex items-center gap-2 bg-[#0077FF]/10 hover:bg-[#0077FF]/20 text-[#0077FF] px-4 py-2 rounded-xl text-xs font-bold transition w-full justify-center border border-[#0077FF]/10">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                    <path d="M15.025 21.015c-6.173 0-9.691-4.225-9.839-11.267h3.079c.102 5.102 2.348 7.266 4.129 7.712V9.748H15.3v3.716c1.085-.116 2.915-2.128 3.3-3.716h2.955a6.666 6.666 0 01-3.048 4.675 6.945 6.945 0 013.626 6.592H19.18c-.732-2.29-2.559-4.048-4.155-4.21v4.21h-.001z"/>
+                                </svg>
+                                Написать во ВКонтакте
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col justify-between gap-4 h-full">
+                    <div class="bg-[#9AC5DD]/30 p-6 rounded-[24px] flex-1 flex flex-col space-y-3 min-h-[240px]">
+                        <h3 id="order-title" class="text-xl font-black tracking-tight">Название букета</h3>
+                        <p id="order-desc" class="text-[#444652] text-sm leading-relaxed">
+                            Описание выбранного букета...
+                        </p>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-[#1D429F] text-white py-4 rounded-xl font-bold hover:bg-[#002b7f] transition text-center shadow-md text-sm md:text-base tracking-wide">
+                        Заказать
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <div id="success-modal" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-[#F1ECE6] p-8 rounded-3xl max-w-sm w-full mx-4 text-center space-y-4 border-2 border-[#9AC5DD]">
+            <div class="w-20 h-20 bg-[#1D429F]/10 rounded-full flex items-center justify-center mx-auto text-[#1D429F]">
+                <span class="material-symbols-outlined text-5xl">check_circle</span>
+            </div>
+            <h3 class="text-2xl font-bold text-[#1D429F] uppercase font-display">Спасибо за заказ!</h3>
+            <p class="text-[#444652] text-sm leading-relaxed">Ваша заявка успешно улетела флористу в Telegram. Мы свяжемся с вами в течение часа для согласования деталей.</p>
+            <button onclick="closeModal('success-modal')" class="w-full py-3 bg-[#396479] text-white rounded-xl font-bold hover:bg-opacity-90 transition">
+                Отлично
+            </button>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/form-handler.js"></script>
+    <script>
+// Переключение вида каталога (Карусель <-> Сетка)
+// Переключение вида каталога (Карусель <-> Сетка)
+function toggleCatalogView() {
+    const grid = document.getElementById('catalog-grid');
+    const btn = document.getElementById('toggle-catalog-btn');
+    const additionalCards = document.querySelectorAll('.additional-card');
+    
+    if (!grid || !btn) return;
+
+    // Проверяем текущее состояние: если хотя бы одна скрытая карточка имеет класс 'hidden', значит нужно РАЗВЕРНУТЬ
+    if (additionalCards.length > 0 && additionalCards[0].classList.contains('hidden')) {
+        // РАЗВОРАЧИВАЕМ:
+        // Убираем flex-строку и добавляем полноценную сетку (grid)
+        grid.classList.remove('flex', 'overflow-x-auto', 'md:grid-cols-4');
+        grid.classList.add('grid', 'grid-cols-1', 'sm:grid-cols-2', 'md:grid-cols-4');
+        
+        // Показываем скрытые до этого карточки товаров
+        additionalCards.forEach(card => card.classList.remove('hidden'));
+        
+        // Меняем текст на кнопке
+        btn.innerText = 'Свернуть каталог';
+    } else {
+        // СВОРАЧИВАЕМ ОБРАТНО:
+        // Возвращаем исходные стили горизонтальной прокрутки, как было при загрузке
+        grid.classList.remove('grid', 'grid-cols-1', 'sm:grid-cols-2');
+        grid.classList.add('flex', 'overflow-x-auto', 'md:grid-cols-4');
+        
+        // Снова прячем дополнительные карточки
+        additionalCards.forEach(card => card.classList.add('hidden'));
+        
+        // Возвращаем исходный текст кнопке
+        btn.innerText = 'Показать весь каталог';
+        
+        // Плавный скролл к началу секции, чтобы пользователь не потерялся, когда карточки исчезнут
+        document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+    }
+}
+
+// Безопасный переход от карточки товара к окну отправки боту с поддержкой изображений
+function goToOrderStep() {
+    const mainTitle = document.getElementById('modal-title')?.innerText || '';
+    const mainDesc = document.getElementById('modal-desc')?.innerText || '';
+    
+    // Вытаскиваем сохраненный путь к картинке из первого модального окна
+    const currentImgSrc = document.getElementById('modal-product-img')?.getAttribute('data-current-src') || '';
+    
+    // Находим элементы во втором окне (форме заказа)
+    const orderTitle = document.getElementById('order-title');
+    const orderDesc = document.getElementById('order-desc');
+    const orderImg = document.getElementById('modal-order-img');
+    
+    // Синхронизируем тексты
+    if (orderTitle) orderTitle.innerText = mainTitle;
+    if (orderDesc) orderDesc.innerText = mainDesc;
+    
+    // Синхронизируем и принудительно отображаем картинку
+    if (orderImg && currentImgSrc) {
+        orderImg.src = currentImgSrc;
+        orderImg.alt = mainTitle;
+        orderImg.classList.remove('hidden'); // Убираем скрытие Tailwind
+        orderImg.style.display = 'block';    // Гарантируем видимость в браузере
+    } else if (orderImg) {
+        orderImg.classList.add('hidden');
+    }
+    
+    // Переключаем окна
+    closeModal('product-modal');
+    openModal('contact-modal');
+}
+</script>
+    <script>
+        // Гарантируем, что form-handler перехватит отправку, даже если DOM долго грузился
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', function(event) {
+                if (typeof handleFormSubmit === 'function') {
+                    handleFormSubmit(event);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

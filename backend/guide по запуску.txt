@@ -1,0 +1,28 @@
+путь в терминале должен стать D:\cheni-project
+
+Шаг 2: Установим библиотеки
+Убедись, что в начале строки горит префикс окружения (venv). 
+venv\Scripts\activate
+Если горит — пиши команду:
+
+Bash
+pip install -r requrements.txt
+
+Запусти бэкенд
+Теперь, оставаясь в главном корне, запускай скрипт Python, передав ему путь до папки backend:
+
+Bash
+python backend/app.py
+
+Главное чтобы терминал был открыт в backend где лежит питон файл, тогда все заработает, пойдут полосочки загрузки и потом будут 
+
+Serving Flask app 'app'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8000
+ * Running on http://192.168.0.24:8000
+Press CTRL+C to quit
+ * Restarting with stat
+
+Открывает index с помощью ПКМ open with live server
